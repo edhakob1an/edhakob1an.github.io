@@ -135,6 +135,25 @@ h2 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); line-height: 1.05; margin-bottom: 
 .ps .phones img { border-color: #1a0640; box-shadow: 0 18px 34px rgba(30,0,80,.5); }
 .ps .tag { position: absolute; z-index: 2; right: 14px; bottom: 14px; background: #ff4f9a; color: #fff; border-radius: 10px; padding: 7px 12px; font: 700 .78rem/1.15 var(--body); }
 
+.ak { grid-column: 1 / -1; background: #0b0a1f; color: #e9ecff; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px; min-height: 440px;
+  background-image: radial-gradient(ellipse at 80% 30%, rgba(255,60,180,.32), transparent 50%), radial-gradient(ellipse at 62% 96%, rgba(46,230,255,.26), transparent 50%), radial-gradient(ellipse at 0% 0%, rgba(120,70,255,.3), transparent 45%); }
+.ak::after { content: ""; position: absolute; top: 0; right: 0; width: 84px; height: 84px; background: #ff3c8a;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 66% 100%, 66% 66%, 33% 66%, 33% 33%, 0 33%); }
+.ak .txt { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; }
+.ak .logo { width: min(300px, 88%); height: auto; margin-left: -4px; }
+.ak h3 { font-size: 1.45rem; line-height: 1.2; margin-top: 14px; color: #fff; }
+.ak .desc { margin-top: 10px; max-width: 27rem; color: #c9cdf2; font-weight: 600; }
+.ak .chips span { background: rgba(46,230,255,.14); color: #bff6ff; }
+.ak .actions { margin-top: auto; padding-top: 22px; }
+.ak .btn.yellow { color: var(--navy); }
+.ak .hint { margin-top: 10px; font-size: .88rem; color: #9a9fd0; font-weight: 600; }
+.ak .screens { position: relative; z-index: 1; min-height: 340px; }
+.ak .screens img { position: absolute; width: 80%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; border: 4px solid #05040f;
+  box-shadow: 0 18px 34px rgba(0,0,0,.55), 0 0 0 1px rgba(46,230,255,.35), 0 0 28px rgba(255,60,180,.25); image-rendering: pixelated; }
+.ak .screens .a { left: 0; top: 4%; transform: rotate(-5deg); }
+.ak .screens .b { right: 0; bottom: 6%; transform: rotate(4deg); }
+.ak .tag { position: absolute; z-index: 2; right: 14px; bottom: 14px; background: #2ee6ff; color: #0b0a1f; border-radius: 10px; padding: 7px 12px; font: 700 .78rem/1.15 var(--body); }
+
 /* studio */
 .studio { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
 .studio .about p { color: var(--ink-2); max-width: 30rem; font-size: 1.1rem; }
@@ -167,7 +186,9 @@ footer a:hover { color: var(--navy); text-decoration: underline; }
   .hero .wrap { grid-template-columns: 1fr; }
   .stage { order: -1; width: min(100%, 520px); margin: 0 auto; }
   .games, .studio { grid-template-columns: 1fr; }
-  .inardi, .dd, .ps { grid-template-columns: 1fr; }
+  .inardi, .dd, .ps, .ak { grid-template-columns: 1fr; }
+  .ak .screens { min-height: 0; height: min(66vw, 380px); max-width: 560px; }
+  .ak .logo { width: min(260px, 72%); }
   .phones { min-height: 0; height: min(92vw, 420px); max-width: 420px; }
   .next { min-height: 360px; }
 }
@@ -276,6 +297,21 @@ footer a:hover { color: var(--navy); text-decoration: underline; }
           </div>
           <div class="tag">New</div>
         </article>
+        <article class="card ak" aria-labelledby="ak-h">
+          <div class="txt">
+            <img class="logo" src="img/anakatana-logo.webp" alt="Ana Katana" width="720" height="151">
+            <h3 id="ak-h">A neon katana brawler in Neo-Tokyo, 2084</h3>
+            <p class="desc">One cut kills them, one hit kills you. Slash, dash and send bullets back at the gunmen across 34 hand-painted pixel arenas, each with its own deadly twist: searchlights that open fire, a tidal wave, a turnstile that runs time backwards.</p>
+            <div class="chips"><span>34 arenas</span><span>102 missions</span><span>The Tower</span><span>Daily challenge</span></div>
+            <div class="actions"><a class="btn yellow" href="https://eachpixelmatters.dev/anakatana/" target="_blank" rel="noopener">Play in your browser</a></div>
+            <p class="hint">Touch, keyboard or gamepad. Play it sideways. On iPhone: open it in Safari, then Share → Add to Home Screen.</p>
+          </div>
+          <div class="screens">
+            <img class="a" src="img/anakatana-menu.webp" alt="Ana Katana title menu: Ana with her katana in a neon cherry-blossom park" loading="lazy" width="960" height="540">
+            <img class="b" src="img/anakatana-game.webp" alt="Ana surrounded by mohawk thugs on a rainy neon street crossing" loading="lazy" width="960" height="540">
+          </div>
+          <div class="tag">New</div>
+        </article>
       </div>
     </div>
   </section>
@@ -285,7 +321,7 @@ footer a:hover { color: var(--navy); text-decoration: underline; }
       <div class="about">
         <h2 id="studio-h">The studio</h2>
         <p>We started Each Pixel Matters to make the games we want to play ourselves.</p>
-        <p>Our first one, iNardi, brings the nardi we grew up with to the phone, with boards inspired by Armenian woodcarving and stone. Dirty Deal, a pixel-art card battler set in a grimy back room, and Paint Sort, a colourful paint-pouring puzzle with eighty classic paintings to restore, came next.</p>
+        <p>Our first one, iNardi, brings the nardi we grew up with to the phone, with boards inspired by Armenian woodcarving and stone. Dirty Deal, a pixel-art card battler set in a grimy back room, and Paint Sort, a colourful paint-pouring puzzle with eighty classic paintings to restore, came next. Ana Katana, a neon one-hit sword fighter, is the newest.</p>
       </div>
       <div class="tiles">
         <div class="tile">
